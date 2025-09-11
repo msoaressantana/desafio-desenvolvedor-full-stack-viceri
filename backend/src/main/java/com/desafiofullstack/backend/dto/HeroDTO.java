@@ -20,26 +20,63 @@ public class HeroDTO {
 
     // Getters e Setters
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getNome() { return nome; }
-    public void setNome(String nome) { this.nome = nome; }
+    public String getNome() {
+        return nome;
+    }
 
-    public String getNomeHeroi() { return nomeHeroi; }
-    public void setNomeHeroi(String nomeHeroi) { this.nomeHeroi = nomeHeroi; }
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
 
-    public LocalDate getDataNascimento() { return dataNascimento; }
-    public void setDataNascimento(LocalDate dataNascimento) { this.dataNascimento = dataNascimento; }
+    public String getNomeHeroi() {
+        return nomeHeroi;
+    }
 
-    public Double getAltura() { return altura; }
-    public void setAltura(Double altura) { this.altura = altura; }
+    public void setNomeHeroi(String nomeHeroi) {
+        this.nomeHeroi = nomeHeroi;
+    }
 
-    public Double getPeso() { return peso; }
-    public void setPeso(Double peso) { this.peso = peso; }
+    public LocalDate getDataNascimento() {
+        return dataNascimento;
+    }
 
-    public Set<Long> getSuperpoderIds() { return superpoderIds; }
-    public void setSuperpoderIds(Set<Long> superpoderIds) { this.superpoderIds = superpoderIds; }
+    public void setDataNascimento(LocalDate dataNascimento) {
+        this.dataNascimento = dataNascimento;
+    }
 
-    public Set<SuperpoderDTO> getSuperpoderes() { return superpoderes; }
-    public void setSuperpoderes(Set<SuperpoderDTO> superpoderes) { this.superpoderes = superpoderes; }
+    public Double getAltura() {
+        return altura;
+    }
+
+    public void setAltura(Double altura) {
+        this.altura = altura;
+    }
+
+    public Double getPeso() {
+        return peso;
+    }
+
+    public void setPeso(Double peso) {
+        this.peso = peso;
+    }
+
+    public Set<Long> getSuperpoderIds() {
+        return superpoderIds;
+    }
+
+    public void setSuperpoderIds(Set<Long> superpoderIds) {
+        this.superpoderIds = superpoderIds;
+    }
+
+    public Set<SuperpoderDTO> getSuperpoderes() {
+        return superpoderes;
+    }
+
+    public void setSuperpoderes(Set<SuperpoderDTO> superpoderes) {
+        this.superpoderes = superpoderes;
+    }
 }

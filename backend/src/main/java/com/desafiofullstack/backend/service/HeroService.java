@@ -4,6 +4,8 @@ import com.desafiofullstack.backend.dto.HeroDTO;
 import com.desafiofullstack.backend.dto.SuperpoderDTO;
 import com.desafiofullstack.backend.entity.HeroEntity;
 import com.desafiofullstack.backend.entity.SuperpoderEntity;
+import com.desafiofullstack.backend.exception.HeroDuplicatedException;
+import com.desafiofullstack.backend.exception.HeroNotFoundException;
 import com.desafiofullstack.backend.repository.HeroRepository;
 import com.desafiofullstack.backend.repository.SuperpoderRepository;
 import org.springframework.stereotype.Service;
@@ -32,14 +34,14 @@ public class HeroService {
     // Buscar por ID
     public HeroDTO buscarPorId(Long id) {
         HeroEntity heroi = heroRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Herói não encontrado"));
+                .orElseThrow(() -> new HeroNotFoundException(id));
         return mapToDTO(heroi);
     }
 
     // Criar novo herói
     public HeroDTO criar(HeroDTO dto) {
         if (heroRepository.existsByNomeHeroi(dto.getNomeHeroi())) {
-            throw new RuntimeException("Nome de herói já existe");
+            throw new HeroDuplicatedException(dto.getNomeHeroi());
         }
 
         HeroEntity hero = new HeroEntity();
@@ -60,10 +62,10 @@ public class HeroService {
     // Atualizar herói
     public HeroDTO atualizar(Long id, HeroDTO dto) {
         HeroEntity hero = heroRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Herói não encontrado"));
+                .orElseThrow(() -> new HeroNotFoundException(id));
 
         if (!hero.getNomeHeroi().equals(dto.getNomeHeroi()) && heroRepository.existsByNomeHeroi(dto.getNomeHeroi())) {
-            throw new RuntimeException("Nome de herói já existe");
+            throw new HeroDuplicatedException(dto.getNomeHeroi());
         }
 
         hero.setNome(dto.getNome());
@@ -82,7 +84,7 @@ public class HeroService {
     // Excluir herói
     public void excluir(Long id) {
         HeroEntity heroi = heroRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Herói não encontrado"));
+                .orElseThrow(() -> new HeroNotFoundException(id));
         heroRepository.delete(heroi);
     }
 

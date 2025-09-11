@@ -19,18 +19,45 @@ public class SuperpoderEntity {
     private String descricao;
 
     @ManyToMany(mappedBy = "superpoderes")
-    private Set<HeroEntity> herois = new HashSet<>();
+    private Set<HeroEntity> heroi = new HashSet<>();
+
+    public SuperpoderEntity() {}
+
+    public SuperpoderEntity(String superpoder, String descricao) {
+        this.superpoder = superpoder;
+        this.descricao = descricao;
+    }
 
     // Getters e Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getSuperpoder() { return superpoder; }
-    public void setSuperpoder(String superpoder) { this.superpoder = superpoder; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getDescricao() { return descricao; }
-    public void setDescricao(String descricao) { this.descricao = descricao; }
+    public String getSuperpoder() {
+        return superpoder;
+    }
 
-    public Set<HeroEntity> getHerois() { return herois; }
-    public void setHerois(Set<HeroEntity> herois) { this.herois = herois; }
+    public void setSuperpoder(String superpoder) {
+        this.superpoder = superpoder;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public Set<HeroEntity> getHeroi() {
+        return heroi;
+    }
+
+    public void setHeroi(Set<HeroEntity> heroi) {
+        this.heroi = heroi;
+    }
 }
