@@ -30,7 +30,7 @@ Repositório do desafio Desenvolvedor Full Stack Viceri, onde desenvolvi uma **a
 |--------|-------------|
 | Frontend | Angular |
 | Backend | Java 8+ / Spring Boot |
-| Banco de Dados | H2 em memória (opção SQL Server/MySQL) |
+| Banco de Dados | H2 em memória |
 | Persistência | JPA / Hibernate |
 | Testes | XUnit |
 | Documentação | Swagger |
