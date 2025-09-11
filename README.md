@@ -100,14 +100,6 @@ A API possui documentação completa via **Swagger**, que permite visualizar tod
 
 ---
 
-## Links Úteis
-
-- Swagger API: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
-- Documentação Angular: [https://angular.io/](https://angular.io/)
-- Spring Boot: [https://spring.io/projects/spring-boot](https://spring.io/projects/spring-boot)
-
----
-
 ## 🔗 Endpoints Principais
 
 | Método | Endpoint     | Descrição              |
@@ -152,4 +144,10 @@ O desafio demonstra minhas habilidades como desenvolvedor full stack, incluindo:
 
 <img width="1919" height="907" alt="image" src="https://github.com/user-attachments/assets/eb8eaceb-a459-4281-ae52-c7e1c54e6e5e" />
 
+---
 
+## Links Úteis
+
+- Swagger API: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- Documentação Angular: [https://angular.io/](https://angular.io/)
+- Spring Boot: [https://spring.io/projects/spring-boot](https://spring.io/projects/spring-boot)
