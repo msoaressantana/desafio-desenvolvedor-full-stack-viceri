@@ -12,7 +12,7 @@ public class SuperpoderEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "superpoder", length = 50, nullable = false)
+    @Column(nullable = false, length = 50)
     private String superpoder;
 
     @Column(length = 250)
@@ -21,35 +21,16 @@ public class SuperpoderEntity {
     @ManyToMany(mappedBy = "superpoderes")
     private Set<HeroEntity> herois = new HashSet<>();
 
-    public Long getId() {
-        return id;
-    }
+    // Getters e Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getSuperpoder() { return superpoder; }
+    public void setSuperpoder(String superpoder) { this.superpoder = superpoder; }
 
-    public String getSuperpoder() {
-        return superpoder;
-    }
+    public String getDescricao() { return descricao; }
+    public void setDescricao(String descricao) { this.descricao = descricao; }
 
-    public void setSuperpoder(String superpoder) {
-        this.superpoder = superpoder;
-    }
-
-    public String getDescricao() {
-        return descricao;
-    }
-
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
-
-    public Set<HeroEntity> getHerois() {
-        return herois;
-    }
-
-    public void setHerois(Set<HeroEntity> herois) {
-        this.herois = herois;
-    }
+    public Set<HeroEntity> getHerois() { return herois; }
+    public void setHerois(Set<HeroEntity> herois) { this.herois = herois; }
 }

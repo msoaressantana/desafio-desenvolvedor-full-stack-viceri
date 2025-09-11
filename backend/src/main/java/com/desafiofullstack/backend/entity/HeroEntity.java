@@ -12,13 +12,12 @@ public class HeroEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(length = 120, nullable = false)
+    @Column(nullable = false, length = 120)
     private String nome;
 
-    @Column(name = "nome_heroi", length = 120, nullable = false, unique = true)
+    @Column(nullable = false, length = 120, unique = true)
     private String nomeHeroi;
 
-    @Column(name = "data_nascimento")
     private LocalDate dataNascimento;
 
     @Column(nullable = false)
@@ -27,7 +26,7 @@ public class HeroEntity {
     @Column(nullable = false)
     private Double peso;
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany
     @JoinTable(
             name = "herois_superpoderes",
             joinColumns = @JoinColumn(name = "heroi_id"),
@@ -35,52 +34,26 @@ public class HeroEntity {
     )
     private Set<SuperpoderEntity> superpoderes = new HashSet<>();
 
-    public Long getId() {
-        return id;
-    }
+    // Getters e Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
 
-    public String getNome() {
-        return nome;
-    }
+    public String getNomeHeroi() { return nomeHeroi; }
+    public void setNomeHeroi(String nomeHeroi) { this.nomeHeroi = nomeHeroi; }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+    public LocalDate getDataNascimento() { return dataNascimento; }
+    public void setDataNascimento(LocalDate dataNascimento) { this.dataNascimento = dataNascimento; }
 
-    public String getNomeHeroi() {
-        return nomeHeroi;
-    }
+    public Double getAltura() { return altura; }
+    public void setAltura(Double altura) { this.altura = altura; }
 
-    public void setNomeHeroi(String nomeHeroi) {
-        this.nomeHeroi = nomeHeroi;
-    }
+    public Double getPeso() { return peso; }
+    public void setPeso(Double peso) { this.peso = peso; }
 
-    public LocalDate getDataNascimento() {
-        return dataNascimento;
-    }
-
-    public void setDataNascimento(LocalDate dataNascimento) {
-        this.dataNascimento = dataNascimento;
-    }
-
-    public Double getAltura() {
-        return altura;
-    }
-
-    public void setAltura(Double altura) {
-        this.altura = altura;
-    }
-
-    public Double getPeso() {
-        return peso;
-    }
-
-    public void setPeso(Double peso) {
-        this.peso = peso;
-    }
+    public Set<SuperpoderEntity> getSuperpoderes() { return superpoderes; }
+    public void setSuperpoderes(Set<SuperpoderEntity> superpoderes) { this.superpoderes = superpoderes; }
 }
 
