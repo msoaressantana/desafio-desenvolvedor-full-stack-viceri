@@ -139,3 +139,17 @@ O desafio demonstra minhas habilidades como desenvolvedor full stack, incluindo:
 - Implementação de CRUD robusto com validações
 - Uso de Swagger para documentação de API
 - Testes unitários para garantir qualidade e confiabilidade
+
+---
+
+## Prints do sistema
+
+### Lista de Heróis
+
+<img width="1918" height="911" alt="image" src="https://github.com/user-attachments/assets/a17438a0-bc74-408e-95fb-2faf7a9208f2" />
+
+### Novo Herói
+
+<img width="1919" height="907" alt="image" src="https://github.com/user-attachments/assets/eb8eaceb-a459-4281-ae52-c7e1c54e6e5e" />
+
+
