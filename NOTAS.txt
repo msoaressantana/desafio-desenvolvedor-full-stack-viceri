@@ -8,7 +8,7 @@ Este documento descreve detalhadamente as decisões técnicas e de design tomada
 - Angular foi definido como requisito do desafio.
 - Usei formulários template-driven, pois a aplicação não demandava formulários complexos ou altamente dinâmicos.
 - Componentes foram organizados de forma modular, separando listas, formulários e componentes de interface comuns.
-- Estilo e layout priorizam usabilidade e clareza, garantindo que o usuário final consiga navegar facilmente.
+- Estilo e layout priorizam usabilidade e clareza, garantindo que o usuário final consiga navegar facilmente, utilizando Bootstrap.
 - Consumo da API feito via HttpClient, com tratamento de erros nas chamadas para exibir mensagens claras ao usuário.
 - Planejamento para escalabilidade: cada módulo é isolado, permitindo expansão futura da aplicação.
 
