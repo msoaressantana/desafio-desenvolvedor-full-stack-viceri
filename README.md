@@ -11,6 +11,8 @@
 
 Repositório do desafio Desenvolvedor Full Stack Viceri, onde desenvolvi uma **aplicação web completa** para gerenciamento de super-heróis, com **frontend em Angular**, **backend em Java (Spring Boot)** e **Banco de Dados em H2 Database**.
 
+- Obs: o arquivo NOTAS.txt na raiz do projeto contém as decisões técnicas e de design tomadas por mim durante o desenvolvimento da aplicação de acordo com os requisitos do desafio.
+
 ---
 
 ## ⚙ Funcionalidades
@@ -30,7 +32,7 @@ Repositório do desafio Desenvolvedor Full Stack Viceri, onde desenvolvi uma **a
 |--------|-------------|
 | Frontend | Angular |
 | Backend | Java 8+ / Spring Boot |
-| Banco de Dados | H2 em memória (opção SQL Server/MySQL) |
+| Banco de Dados | H2 em memória |
 | Persistência | JPA / Hibernate |
 | Testes | XUnit |
 | Documentação | Swagger |
@@ -100,14 +102,6 @@ A API possui documentação completa via **Swagger**, que permite visualizar tod
 
 ---
 
-## Links Úteis
-
-- Swagger API: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
-- Documentação Angular: [https://angular.io/](https://angular.io/)
-- Spring Boot: [https://spring.io/projects/spring-boot](https://spring.io/projects/spring-boot)
-
----
-
 ## 🔗 Endpoints Principais
 
 | Método | Endpoint     | Descrição              |
@@ -142,14 +136,40 @@ O desafio demonstra minhas habilidades como desenvolvedor full stack, incluindo:
 
 ---
 
-## Prints do sistema
+## 📷 Prints do Sistema
 
-### Lista de Heróis
+### Lista de heróis
 
 <img width="1918" height="911" alt="image" src="https://github.com/user-attachments/assets/a17438a0-bc74-408e-95fb-2faf7a9208f2" />
 
-### Novo Herói
+### Novo herói
 
-<img width="1919" height="907" alt="image" src="https://github.com/user-attachments/assets/eb8eaceb-a459-4281-ae52-c7e1c54e6e5e" />
+<img width="1919" height="906" alt="image" src="https://github.com/user-attachments/assets/ef0e988f-d55b-401a-914b-3e56a3f6fbd7" />
 
+### Herói criado com sucesso
 
+<img width="1919" height="904" alt="image" src="https://github.com/user-attachments/assets/d8cd12c4-de39-4cb7-b11c-21580e08e3c8" />
+
+### Editar herói
+
+<img width="1918" height="905" alt="image" src="https://github.com/user-attachments/assets/18592870-d840-4635-bcbf-5d4c97b09057" />
+
+### Herói atualizado com sucesso
+
+<img width="1919" height="905" alt="image" src="https://github.com/user-attachments/assets/8d0bf919-59d1-43c2-9cc8-b0f566b84418" />
+
+### Excluir herói
+
+<img width="1919" height="906" alt="image" src="https://github.com/user-attachments/assets/3328974d-54d1-40c0-b184-533ed2493c2c" />
+
+### Herói excluído com sucesso
+
+<img width="1918" height="904" alt="image" src="https://github.com/user-attachments/assets/a5ed8c79-b580-404e-804c-f0508815b147" />
+
+---
+
+## Links Úteis
+
+- Swagger API: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- Documentação Angular: [https://angular.io/](https://angular.io/)
+- Spring Boot: [https://spring.io/projects/spring-boot](https://spring.io/projects/spring-boot)
