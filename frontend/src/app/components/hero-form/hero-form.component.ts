@@ -1,4 +1,3 @@
-// hero-form.component.ts
 import { Component, OnInit } from '@angular/core';
 import { HeroService } from '../../service/hero.service';
 import { Hero } from '../../models/hero.model';
