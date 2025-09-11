@@ -33,15 +33,15 @@
                             </div>
                         </td>
                         <td>{{ hero.nomeHeroi }}</td>
-                        <td class="text-center">{{ hero.altura | number:'1.2-2' }}</td>
-                        <td class="text-center">{{ hero.peso | number:'1.2-2' }}</td>
+                        <td class="text-center">{{ hero.altura | number: '1.2-2' }}</td>
+                        <td class="text-center">{{ hero.peso | number: '1.2-2' }}</td>
                         <td class="text-center">
                             <div class="btn-group" role="group">
                                 <button class="btn btn-sm btn-outline-primary" [routerLink]="['/editar', hero.id]"
                                     title="Editar herói">
                                     <i class="bi bi-pencil"></i> Editar
                                 </button>
-                                <button class="btn btn-sm btn-outline-danger" (click)="excluirHeroi(hero.id!)"
+                                <button class="btn btn-sm btn-outline-danger" (click)="abrirModalExclusao(hero)"
                                     title="Excluir herói">
                                     <i class="bi bi-trash"></i> Excluir
                                 </button>
@@ -55,6 +55,50 @@
                     </tr>
                 </tbody>
             </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalExclusao" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content shadow-lg rounded-4">
+            <div class="modal-header border-0">
+                <p class="modal-title">Confirmar Exclusão</p>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p>Tem certeza que deseja excluir este herói?</p>
+                <div class="row justify-content-between">
+                    <div class="col-4">Herói:</div>
+                    <div class="col-8 text-start">
+                        <strong>{{ heroSelecionado?.nomeHeroi }}</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-center border-0">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">Excluir</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalSucesso" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content shadow-lg rounded-4">
+            <div class="modal-header border-0">
+                <p class="modal-title">Sucesso</p>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="bi bi-check-circle-fill text-success"
+                    style="font-size: 3rem; display: block; margin-bottom: 0.5rem;"></i>
+                <div>{{ mensagemSucesso }}</div>
+            </div>
+
+            <div class="modal-footer justify-content-center border-0">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+            </div>
         </div>
     </div>
 </div>

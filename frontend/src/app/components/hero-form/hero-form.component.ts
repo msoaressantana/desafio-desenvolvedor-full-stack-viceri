@@ -8,6 +8,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 
+declare const bootstrap: any;
+
 @Component({
     selector: 'app-hero-form',
     standalone: true,
@@ -19,7 +21,7 @@ export class HeroFormComponent implements OnInit {
     hero: Hero = { nome: '', nomeHeroi: '', altura: null, peso: null, dataNascimento: '', superpoderIds: [] };
     superpoderes: Superpoder[] = [];
     error = '';
-    success = '';
+    mensagemSucesso = '';
 
     constructor(
         private heroService: HeroService,
@@ -61,20 +63,35 @@ export class HeroFormComponent implements OnInit {
     }
 
     salvar() {
-        if (this.hero.id) {
-            this.heroService.atualizar(this.hero.id, this.hero).subscribe({
-                next: () => {
-                    this.success = 'Herói atualizado com sucesso!';
-                },
-                error: () => this.error = 'Erro ao atualizar herói.'
-            });
-        } else {
-            this.heroService.criar(this.hero).subscribe({
-                next: () => {
-                    this.success = 'Herói criado com sucesso!';
-                },
-                error: () => this.error = 'Erro ao criar herói.'
-            });
-        }
+    if (this.hero.id) {
+      this.heroService.atualizar(this.hero.id, this.hero).subscribe({
+        next: () => {
+          this.mensagemSucesso = 'Herói atualizado com sucesso!';
+          this.abrirModalSucesso();
+        },
+        error: () => this.error = 'Erro ao atualizar herói.'
+      });
+    } else {
+      this.heroService.criar(this.hero).subscribe({
+        next: () => {
+          this.mensagemSucesso = 'Herói criado com sucesso!';
+          this.abrirModalSucesso();
+        },
+        error: () => this.error = 'Erro ao criar herói.'
+      });
     }
+  }
+
+    abrirModalSucesso() {
+    const modalEl = document.getElementById('modalSucesso');
+    if (modalEl) {
+      let modal = bootstrap.Modal.getInstance(modalEl);
+      if (!modal) modal = new bootstrap.Modal(modalEl);
+      modal.show();
+
+      modalEl.addEventListener('hidden.bs.modal', () => {
+        document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+      }, { once: true });
+    }
+  }
 }

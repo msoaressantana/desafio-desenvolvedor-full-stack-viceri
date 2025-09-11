@@ -5,6 +5,8 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 
+declare const bootstrap: any;
+
 @Component({
     selector: 'app-hero-list',
     standalone: true,
@@ -16,13 +18,14 @@ export class HeroListComponent implements OnInit {
 
     heroes: Hero[] = [];
     error: string = '';
+    heroSelecionado: Hero | null = null;
+    mensagemSucesso: string = '';
 
     constructor(private heroService: HeroService) { }
 
     ngOnInit() {
         this.carregarHeroes();
     }
-
 
     carregarHeroes() {
         this.heroService.listar().subscribe({
@@ -31,12 +34,54 @@ export class HeroListComponent implements OnInit {
         });
     }
 
-    excluirHeroi(id: number) {
-        if (!confirm('Deseja realmente excluir este herói?')) return;
-        this.heroService.excluir(id).subscribe({
-            next: () => this.carregarHeroes(),
-            error: () => this.error = 'Erro ao excluir o herói.'
+    abrirModalExclusao(hero: Hero) {
+        this.heroSelecionado = hero;
+        const modal = new bootstrap.Modal(document.getElementById('modalExclusao')!);
+        modal.show();
+    }
+
+    confirmarExclusao() {
+        if (!this.heroSelecionado?.id) return;
+
+        this.heroService.excluir(this.heroSelecionado.id).subscribe({
+            next: () => {
+                const nomeHeroi = this.heroSelecionado?.nomeHeroi;
+                this.heroSelecionado = null;
+
+                this.fecharModal('modalExclusao');
+
+                this.mensagemSucesso = `Herói "${nomeHeroi}" excluído com sucesso!`;
+                this.abrirModalSucesso();
+                this.carregarHeroes();
+            },
+            error: () => {
+                this.error = 'Erro ao excluir o herói.';
+            }
         });
     }
-}
 
+    abrirModalSucesso() {
+        const modalEl = document.getElementById('modalSucesso');
+        if (modalEl) {
+            let modal = bootstrap.Modal.getInstance(modalEl);
+            if (!modal) modal = new bootstrap.Modal(modalEl);
+            modal.show();
+
+            modalEl.addEventListener(
+                'hidden.bs.modal',
+                () => {
+                    document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+                },
+                { once: true }
+            );
+        }
+    }
+
+    fecharModal(id: string) {
+        const modalEl = document.getElementById(id);
+        if (modalEl) {
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            modal?.hide();
+        }
+    }
+}
