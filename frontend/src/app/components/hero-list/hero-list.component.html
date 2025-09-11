@@ -1,0 +1,60 @@
+<div class="container my-4">
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">
+            <i class="bi bi-list-ul"></i> Lista de Heróis
+        </h2>
+        <a class="btn btn-success" routerLink="/novo">
+            <i class="bi bi-plus-lg"></i> Novo Herói
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Herói</th>
+                        <th scope="col" class="text-center">Altura (m)</th>
+                        <th scope="col" class="text-center">Peso (kg)</th>
+                        <th scope="col" class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let hero of heroes">
+                        <td>
+                            <div>{{ hero.nome }}</div>
+                            <div>
+                                <span *ngFor="let sp of hero.superpoderes" class="badge bg-secondary me-1 mt-1">
+                                    {{ sp.superpoder }}
+                                </span>
+                            </div>
+                        </td>
+                        <td>{{ hero.nomeHeroi }}</td>
+                        <td class="text-center">{{ hero.altura | number:'1.2-2' }}</td>
+                        <td class="text-center">{{ hero.peso | number:'1.2-2' }}</td>
+                        <td class="text-center">
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" [routerLink]="['/editar', hero.id]"
+                                    title="Editar herói">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" (click)="excluirHeroi(hero.id!)"
+                                    title="Excluir herói">
+                                    <i class="bi bi-trash"></i> Excluir
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="heroes.length === 0">
+                        <td colspan="5" class="text-center text-muted py-3">
+                            Nenhum herói encontrado.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
