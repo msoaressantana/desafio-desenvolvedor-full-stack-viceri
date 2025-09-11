@@ -1,0 +1,67 @@
+Explicação do Desenvolvimento do Desafio Full Stack – Viceri
+
+Este documento descreve detalhadamente as decisões técnicas e de design tomadas por mim durante o desenvolvimento da aplicação de gerenciamento de super-heróis, seguindo os requisitos do desafio.
+
+
+
+1. Frontend em Angular
+- Angular foi definido como requisito do desafio.
+- Usei formulários template-driven, pois a aplicação não demandava formulários complexos ou altamente dinâmicos.
+- Componentes foram organizados de forma modular, separando listas, formulários e componentes de interface comuns.
+- Estilo e layout priorizam usabilidade e clareza, garantindo que o usuário final consiga navegar facilmente.
+- Consumo da API feito via HttpClient, com tratamento de erros nas chamadas para exibir mensagens claras ao usuário.
+- Planejamento para escalabilidade: cada módulo é isolado, permitindo expansão futura da aplicação.
+
+
+
+2. Backend em Java (Spring Boot)
+- Spring Boot foi definido como requisito.
+- JPA/Hibernate foi usado para persistência, facilitando mapeamento de entidades para tabelas e relacionamentos (ex.: heróis ↔ superpoderes).
+- Segregação de camadas: Controller, Service e Repository para manter código organizado e de fácil manutenção.
+- Endpoints CRUD criados seguindo padrões REST: GET, POST, PUT e DELETE com códigos HTTP apropriados.
+- Tratamento de exceções centralizado, garantindo respostas consistentes para erros como ID inválido ou duplicidade de nomes.
+- Boas práticas de código: uso de DTOs, validações e nomes claros para métodos e classes.
+
+
+
+3. Banco de Dados H2
+- H2 em memória foi escolhido para simplificar testes e desenvolvimento sem necessidade de configurar um banco externo.
+- Dados persistem apenas durante a execução da aplicação, garantindo ambiente limpo a cada inicialização.
+- Console do H2 habilitado para facilitar visualização e depuração: http://localhost:8080/h2-console.
+- Configuração flexível para migrações para bancos relacionais reais (MySQL, SQL Server).
+- Relacionamento de tabelas implementado de forma a garantir integridade dos dados e associação correta de superpoderes a heróis.
+
+
+
+4. Documentação com Swagger
+- Swagger documenta todos os endpoints da API.
+- Mostra modelos de dados, parâmetros de requisição, respostas e códigos de status HTTP.
+- Garante que a API seja autoexplicativa e consumível por outros desenvolvedores.
+
+
+
+5. Testes Unitários
+- Testes cobrem operações CRUD, validações de entrada e tratamento de erros.
+- Implementados com XUnit, garantindo confiabilidade e permitindo refatorações seguras.
+- Testes automatizados ajudam a prevenir regressões durante manutenção futura.
+
+
+
+6. Regras de Negócio e UX
+- Nome de herói é único, evitando confusão e duplicidade.
+- Lista de superpoderes carregada do banco, permitindo seleção de múltiplos poderes por herói.
+- Interface simples e direta, com foco em eficiência e experiência do usuário.
+
+
+
+7. Decisões Arquiteturais
+- Arquitetura camadas separadas (Controller, Service, Repository) para modularidade e fácil manutenção.
+- DTOs usados para transferir dados entre frontend e backend, mantendo encapsulamento.
+- Tratamento centralizado de exceções e validações, evitando repetição de código.
+
+
+
+8. Considerações Finais
+A aplicação foi estruturada para ser clara, modular e escalável, respeitando os requisitos do desafio.  
+Ela demonstra integração entre frontend e backend, boas práticas de desenvolvimento, documentação completa e testes automatizados.  
+As escolhas feitas visam manutenção fácil, legibilidade do código e experiência do usuário consistente.
