@@ -15,7 +15,7 @@ Este documento descreve detalhadamente as decisões técnicas e de design tomada
 
 
 2. Backend em Java (Spring Boot)
-- Spring Boot foi definido como requisito.
+- Spring Boot foi definido como requisito do desafio.
 - JPA/Hibernate foi usado para persistência, facilitando mapeamento de entidades para tabelas e relacionamentos (ex.: heróis ↔ superpoderes).
 - Segregação de camadas: Controller, Service e Repository para manter código organizado e de fácil manutenção.
 - Endpoints CRUD criados seguindo padrões REST: GET, POST, PUT e DELETE com códigos HTTP apropriados.
