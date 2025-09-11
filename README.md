@@ -142,7 +142,7 @@ O desafio demonstra minhas habilidades como desenvolvedor full stack, incluindo:
 
 ---
 
-## Prints do sistema
+## 📷 Prints do sistema
 
 ### Lista de Heróis
 
