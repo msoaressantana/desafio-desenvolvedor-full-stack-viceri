@@ -11,6 +11,8 @@
 
 Repositório do desafio Desenvolvedor Full Stack Viceri, onde desenvolvi uma **aplicação web completa** para gerenciamento de super-heróis, com **frontend em Angular**, **backend em Java (Spring Boot)** e **Banco de Dados em H2 Database**.
 
+- Obs: o arquivo NOTAS.txt na raiz do projeto contém as decisões técnicas e de design tomadas por mim durante o desenvolvimento da aplicação de acordo com os requisitos do desafio.
+
 ---
 
 ## ⚙ Funcionalidades
